@@ -2,7 +2,7 @@
 
 unsigned int BuiltinMesh::QuadId;
 
-void Mesh::Start ()
+void Mesh::Init ()
 {
     std::vector<float> vertices = {
         0.5f,   0.5f,

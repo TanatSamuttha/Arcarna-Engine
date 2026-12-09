@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Scripts/Init.hpp"
-#include "Physics/Physics.hpp"
 #include "Render/Render.hpp"
 #include "Mesh/Mesh.hpp"
 #include "Input/Input.hpp"
@@ -10,56 +9,95 @@
 #include <string>
 #include <vector>
 
+namespace Arcarna
+{
+    class Physics
+    {
+    private:
+        inline static float dt;
+        friend class ::System;
+    
+    public:
+        bool Active = true;
+        inline static float Gravity = -9.8;
+
+        static void Start ();
+
+        static void Update ();
+
+        static float Getdt ();
+    };
+}
+
 class System
 {
 private:
-    inline static std::vector<std::function<void()>> Task;
-    inline static std::vector<std::string> TaskName;
+    std::vector<std::function<void()>> StartTask;
+    std::vector<std::string> StartTaskName;
+
+    std::vector<std::function<void()>> UpdateTask;
+    std::vector<std::string> UpdateTaskName;
 
 public:
-    inline static void AddUpdate (std::function<void()> Callable)
+    void AddStart (std::function<void()> Callable)
     {
-        Task.push_back(Callable);
+        StartTask.push_back(Callable);
     }
 
-    inline static void AddUpdate (std::function<void()> Callable, std::string DebugName)
+    void AddStart (std::function<void()> Callable, std::string DebugName)
     {
-        Task.push_back(Callable);
-        TaskName.push_back(DebugName);
+        StartTask.push_back(Callable);
+        StartTaskName.push_back(DebugName);
     }
 
-    inline static void PrintUpdate ()
+    void AddUpdate (std::function<void()> Callable)
+    {
+        UpdateTask.push_back(Callable);
+    }
+
+    void AddUpdate (std::function<void()> Callable, std::string DebugName)
+    {
+        UpdateTask.push_back(Callable);
+        UpdateTaskName.push_back(DebugName);
+    }
+
+    void PrintUpdate ()
     {
         std::cout << "Assigned update:\n";
-        for (std::string& Name : TaskName)
+        for (std::string& Name : UpdateTaskName)
         {
             std::cout << Name << '\n';
         }
         std::cout << "===============\n";
     }
-
-    inline static void Start ()
+    
+    void Init ()
     {
-        Task.reserve(2);
-        Arcarna::Physics::Start();
-        AddUpdate(Arcarna::Physics::Update, "Physics");
-
-        Render::Start();
-        Mesh::Start();
+        Render::Init();
+        Mesh::Init();
 
         Input::window = Render::window;
 
         Arcarna::Init();
-
-        AddUpdate(Render::Update, "Render");
     }
 
-    inline static void Update (double dt)
+    void Start ()
     {
-        Arcarna::Physics::dt = dt;
-        for (std::function<void()>& t : Task)
+        Arcarna::Physics::Start();
+        for (std::function<void()>& t : StartTask)
         {
             t();
         }
+    }
+
+    void Update (double dt)
+    {
+        Arcarna::Physics::dt = dt;
+        Arcarna::Physics::Update();
+        for (std::function<void()>& t : UpdateTask)
+        {
+            t();
+        }
+        Render::Update();
     }
 };

@@ -62,7 +62,7 @@ private:
     inline static std::vector<std::function<void()>> LaterCall;
 
 public:
-    inline static void Start ()
+    inline static void Init ()
     {
         if (!glfwInit())
             throw std::runtime_error("Start window fail");

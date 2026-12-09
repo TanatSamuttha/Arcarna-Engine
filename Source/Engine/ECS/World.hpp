@@ -8,6 +8,7 @@
 #include "IPool.hpp"
 #include "ComponentPool.hpp"
 #include "Entity.hpp"
+#include "System.hpp"
 
 class World
 {
@@ -31,6 +32,8 @@ private:
     }
 
 public:
+    ::System System;
+
     template<class... Components>
     unsigned int NewEntity ()
     {

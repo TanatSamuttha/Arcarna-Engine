@@ -16,17 +16,19 @@ namespace Arcarna
 {
     void Init ()
     {
-        unsigned int SceneId = Scene::SetNewScene();
+        unsigned int SceneId = Scene::NewScene();
 
         unsigned int CameraEId = Scene::World.NewEntity<Transform, Camera>();
-        Scene::MainCameraEntityId = CameraEId;
 
         AddBoxes::RectangleTId = Texture2D::Create("Source/Workspace/Assets/Images/Rectangle.png");
         Texture2D::Load(AddBoxes::RectangleTId);
 
-        AddBoxes::Start();
-        System::AddUpdate(Horizontalbound::Update, "Hori");
-        System::AddUpdate(Verticalbound::Update, "Verti");
-        System::AddUpdate(Walkable::Update, "Walk");
+        Scene::AddStart(SceneId, AddBoxes::Start, "AddBoxes");
+        Scene::AddUpdate(SceneId, Horizontalbound::Update, "Hori");
+        Scene::AddUpdate(SceneId, Verticalbound::Update, "Verti");
+        Scene::AddUpdate(SceneId, Walkable::Update, "Walk");
+
+        Scene::SetScene(SceneId);
+        Scene::MainCameraEntityId = CameraEId;
     }
 }

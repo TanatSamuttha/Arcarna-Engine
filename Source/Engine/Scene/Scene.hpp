@@ -51,6 +51,7 @@ public:
         World = std::move(Scenes[Id].ThisWorld);
         MainCameraEntityId = Scenes[Id].ThisCamera;
         CurrentId = Id;
+        World.System.Start();
     }
 
     inline static unsigned int SetNewScene ()
@@ -72,5 +73,37 @@ public:
 
         FreeIds.push_back(Id);
         Scenes[Id] = std::move(Scene());
+    }
+
+    inline static void AddStart (unsigned int Id, std::function<void()> Callable)
+    {
+        if (Id == CurrentId)
+            World.System.AddStart(Callable);
+        else
+            Scenes[Id].ThisWorld.System.AddStart(Callable);
+    }
+
+    inline static void AddStart (unsigned int Id, std::function<void()> Callable, std::string DebugName)
+    {
+        if (Id == CurrentId)
+            World.System.AddStart(Callable, DebugName);
+        else
+            Scenes[Id].ThisWorld.System.AddStart(Callable, DebugName);
+    }
+
+    inline static void AddUpdate (unsigned int Id, std::function<void()> Callable)
+    {
+        if (Id == CurrentId)
+            World.System.AddStart(Callable);
+        else
+            Scenes[Id].ThisWorld.System.AddUpdate(Callable);
+    }
+
+    inline static void AddUpdate (unsigned int Id, std::function<void()> Callable, std::string DebugName)
+    {
+        if (Id == CurrentId)
+            World.System.AddStart(Callable, DebugName);
+        else
+            Scenes[Id].ThisWorld.System.AddUpdate(Callable, DebugName);
     }
 };
