@@ -5,7 +5,7 @@
 #include "Physics/Transform.hpp"
 #include "Math/Math.hpp"
 
-class System;
+class GameLoop;
 
 namespace Arcarna
 {
@@ -13,7 +13,7 @@ namespace Arcarna
     {
     private:
         inline static float dt;
-        friend class ::System;
+        friend class ::GameLoop;
     
     public:
         bool Active = true;

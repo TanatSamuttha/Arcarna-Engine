@@ -1,33 +1,12 @@
 #pragma once
 
 #include "Scripts/Init.hpp"
-#include "Render/Render.hpp"
 #include "Mesh/Mesh.hpp"
 #include "Input/Input.hpp"
 
 #include <functional>
 #include <string>
 #include <vector>
-
-namespace Arcarna
-{
-    class Physics
-    {
-    private:
-        inline static float dt;
-        friend class ::System;
-    
-    public:
-        bool Active = true;
-        inline static float Gravity = -9.8;
-
-        static void Start ();
-
-        static void Update ();
-
-        static float Getdt ();
-    };
-}
 
 class System
 {
@@ -70,34 +49,20 @@ public:
         }
         std::cout << "===============\n";
     }
-    
-    void Init ()
-    {
-        Render::Init();
-        Mesh::Init();
-
-        Input::window = Render::window;
-
-        Arcarna::Init();
-    }
 
     void Start ()
     {
-        Arcarna::Physics::Start();
         for (std::function<void()>& t : StartTask)
         {
             t();
         }
     }
 
-    void Update (double dt)
+    void Update ()
     {
-        Arcarna::Physics::dt = dt;
-        Arcarna::Physics::Update();
         for (std::function<void()>& t : UpdateTask)
         {
             t();
         }
-        Render::Update();
     }
 };

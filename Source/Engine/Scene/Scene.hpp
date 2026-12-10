@@ -4,6 +4,8 @@
 
 #include "ECS/World.hpp"
 
+class GameLoop;
+
 class Scene
 {
 private:
@@ -14,6 +16,10 @@ private:
     unsigned int Id;
     ::World ThisWorld;
     unsigned int ThisCamera;
+
+protected:
+    friend class GameLoop;
+    inline static ::World Universe;
 
 public:
     inline static ::World World;
@@ -52,13 +58,7 @@ public:
         MainCameraEntityId = Scenes[Id].ThisCamera;
         CurrentId = Id;
         World.System.Start();
-    }
-
-    inline static unsigned int SetNewScene ()
-    {
-        unsigned int Id = NewScene();
-        SetScene(Id);
-        return Id;
+        Universe.System.Start();
     }
 
     inline static unsigned int GetScene ()
@@ -91,10 +91,20 @@ public:
             Scenes[Id].ThisWorld.System.AddStart(Callable, DebugName);
     }
 
+    inline static void AddUniversalStart (std::function<void()> Callable)
+    {
+        Universe.System.AddStart(Callable);
+    }
+
+    inline static void AddUniversalStart (std::function<void()> Callable, std::string DebugName)
+    {
+        Universe.System.AddStart(Callable, DebugName);
+    }
+
     inline static void AddUpdate (unsigned int Id, std::function<void()> Callable)
     {
         if (Id == CurrentId)
-            World.System.AddStart(Callable);
+            World.System.AddUpdate(Callable);
         else
             Scenes[Id].ThisWorld.System.AddUpdate(Callable);
     }
@@ -102,8 +112,18 @@ public:
     inline static void AddUpdate (unsigned int Id, std::function<void()> Callable, std::string DebugName)
     {
         if (Id == CurrentId)
-            World.System.AddStart(Callable, DebugName);
+            World.System.AddUpdate(Callable, DebugName);
         else
             Scenes[Id].ThisWorld.System.AddUpdate(Callable, DebugName);
+    }
+
+    inline static void AddUniversalUpdate (std::function<void()> Callable)
+    {
+        Universe.System.AddUpdate(Callable);
+    }
+
+    inline static void AddUniversalUpdate (std::function<void()> Callable, std::string DebugName)
+    {
+        Universe.System.AddUpdate(Callable, DebugName);
     }
 };

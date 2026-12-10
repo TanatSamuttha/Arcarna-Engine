@@ -14,12 +14,12 @@
 #include "glad/glad.h"
 #include "glfw3.h"
 
-class System;
+class GameLoop;
 
 class Render
 {
 protected:
-    friend class System;
+    friend class GameLoop;
     inline static GLFWwindow* window;
 
 private:
@@ -59,8 +59,6 @@ private:
         }
     };
 
-    inline static std::vector<std::function<void()>> LaterCall;
-
 public:
     inline static void Init ()
     {
@@ -90,21 +88,10 @@ public:
             throw std::runtime_error("Start window fail");
 
         ShaderStorageBuffer::CreateTransform();
-
-        for (auto callable : LaterCall)
-        {
-            callable();
-        }
-        LaterCall.clear();
     }
 
     inline static void Update ()
     {
-        for (auto callable : LaterCall)
-        {
-            callable();
-        }
-        LaterCall.clear();
 
         if (!glfwWindowShouldClose(window) && Arcarna::Config::IsRunning)
         {
@@ -194,11 +181,6 @@ public:
         }
         else
             End();
-    }
-
-    inline static void RenderLater (std::function<void()> callable)
-    {
-        LaterCall.push_back(callable);
     }
 
     inline static void End ()

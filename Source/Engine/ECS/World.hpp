@@ -4,11 +4,14 @@
 #include <bitset>
 #include <memory>
 #include <cstdint>
+#include <functional>
 
 #include "IPool.hpp"
 #include "ComponentPool.hpp"
 #include "Entity.hpp"
 #include "System.hpp"
+
+class EntryPoint;
 
 class World
 {
@@ -34,6 +37,7 @@ private:
 public:
     ::System System;
 
+public:
     template<class... Components>
     unsigned int NewEntity ()
     {

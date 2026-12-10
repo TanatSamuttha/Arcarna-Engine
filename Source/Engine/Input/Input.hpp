@@ -2,12 +2,12 @@
 
 #include "glfw3.h"
 
-class System;
+class GameLoop;
 
 class Input
 {
 protected:
-    friend class System;
+    friend class GameLoop;
     inline static GLFWwindow* window;
 
 public:
