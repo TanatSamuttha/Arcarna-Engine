@@ -11,7 +11,7 @@
 
 namespace Arcarna
 {
-    void Init ()
+    inline void Init ()
     {
         // Default initializations
         Render::Init();
