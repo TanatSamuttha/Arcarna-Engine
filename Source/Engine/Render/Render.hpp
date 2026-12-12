@@ -2,16 +2,16 @@
 
 #include <cstddef>
 #include <stdexcept>
-#include <functional>
 
+#include "glad/glad.h"
 #include "Config.hpp"
 #include "Camera/Camera.hpp"
 #include "Scene/Scene.hpp"
+#include "Input/Input.hpp"
 #include "Render/Renderer.hpp"
 #include "Physics/Transform.hpp"
 #include "Render/Shader.hpp"
 #include "Render/ShaderStorageBuffer.hpp"
-#include "glad/glad.h"
 #include "glfw3.h"
 
 class GameLoop;
@@ -88,6 +88,8 @@ public:
             throw std::runtime_error("Start window fail");
 
         ShaderStorageBuffer::CreateTransform();
+
+        Input::window = window;
     }
 
     inline static void Update ()

@@ -9,6 +9,8 @@ namespace Arcarna
 
     void Physics::Update ()
     {
+        dt = Arcarna::Config::dt;
+        std::cout << dt << '\n';
         for (Entity& entity : Scene::World.View<RigidBody>())
         {
             unsigned int EntityId = entity.GetId();

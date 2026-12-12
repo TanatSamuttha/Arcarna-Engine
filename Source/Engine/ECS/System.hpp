@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Scripts/Init.hpp"
 #include "Mesh/Mesh.hpp"
 #include "Input/Input.hpp"
 

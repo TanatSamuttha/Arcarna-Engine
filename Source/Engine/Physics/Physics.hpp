@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Scene/Scene.hpp"
+#include "Config.hpp"
 #include "Physics/RigidBody.hpp"
 #include "Physics/Transform.hpp"
 #include "Math/Math.hpp"

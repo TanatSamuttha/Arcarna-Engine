@@ -2,24 +2,14 @@
 #include <thread>
 
 #include "Config.hpp"
-#include "Render/Render.hpp"
-#include "Input/Input.hpp"
-#include "Physics/Physics.hpp"
 #include "Scene/Scene.hpp"
+#include "Scripts/Init.hpp"
 
 class GameLoop
 {
 public:
     inline static void Init ()
     {
-        Render::Init();
-        Mesh::Init();
-
-        Input::window = Render::window;
-
-        Scene::AddUniversalStart(Arcarna::Physics::Start, "Physics");
-        Scene::AddUniversalUpdate(Arcarna::Physics::Update, "Physics");
-
         Arcarna::Init();
     }
 
@@ -46,7 +36,7 @@ public:
             double dt = std::chrono::duration<double>(Clock::now() - Previous).count();
             Previous = Clock::now();
 
-            Arcarna::Physics::dt = dt;
+            Arcarna::Config::dt = dt;
 
             Scene::Universe.System.Update();
             Scene::World.System.Update();
